@@ -16,8 +16,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-2459343d.css">
-        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9a74b9a4.js";
+            window.path_to_searchindex_js = "searchindex-cdb503eb.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-018f6479.js"></script>
+        <script src="toc-f90f9efe.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -6127,6 +6127,907 @@ fn main() {
     };
 }</code></pre>
 </details>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="vetor"><a class="header" href="#vetor">Vetor</a></h1>
+<p>O Vec&lt;T&gt; é a coleção dinâmica fundamental do Rust para armazenar e manipular sequências de valores. Este capítulo cobre o essencial, começando pela criação de vetores e o acesso a elementos por indexação, exploraremos as operações de adição, veremos as operações de remoção, entre outros assuntos.</p>
+<p>Você encontrará perguntas práticas para reforçar sua compreensão desses conceitos de programação fundamentais.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="vetor-1"><a class="header" href="#vetor-1">Vetor</a></h1>
+<p>Um vetor em Rust é uma coleção dinâmica e homogênea que pode ser inicializada vazia e permite que valores sejam adicionados, modificados ou removidos em tempo de execução.</p>
+<p><code>vec![]</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_str = vec!["a", "b", "c"];
+println!("Vetor = {:#?}", vetor_str);
+<span class="boring">}</span></code></pre>
+<p><code>Vec&lt;type&gt;</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_u8: Vec&lt;u8&gt; = vec![1, 2, 3];
+println!("Vetor = {:#?}", vetor_u8);
+<span class="boring">}</span></code></pre>
+<p><code>Vec::new()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let mut vetor_i16: Vec&lt;i16&gt; = Vec::new();
+vetor_i16.push(10);
+println!("Vetor = {:#?}", vetor_i16);
+<span class="boring">}</span></code></pre>
+<p><code>Vec&lt;_&gt;</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_sem_tipo: Vec&lt;_&gt; = vec!["A", "B", "C"];
+println!("Vetor = {:#?}", vetor_sem_tipo);
+<span class="boring">}</span></code></pre>
+<p><code>vec![valor; quantidade]</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_padrao = vec![0; 6];
+println!("Vetor = {:#?}", vetor_padrao);
+<span class="boring">}</span></code></pre>
+<p><code>vector = array</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_array = [10, 20, 30];
+let vetor = Vec::from(vetor_array);
+println!("Vetor = {:#?}", vetor);
+<span class="boring">}</span></code></pre>
+<p><code>vector = tuple</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_tupla: Vec&lt;(f32, &amp;str)&gt; = vec![(2., "Vetor 1"), (7., "Vetor 2")];
+println!("{:#?}", vetor_tupla);
+<span class="boring">}</span></code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="índice---vetor"><a class="header" href="#índice---vetor">Índice - Vetor</a></h1>
+<p>Vetores podem ser acessados por índice usando colchetes <code>[posição]</code>.</p>
+<p><code>index</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_indice: Vec&lt;&amp;str&gt; = vec!["a", "b", "c"];
+println!("i[0] = {:?}", vetor_indice[0]);
+println!("i[1] = {:?}", vetor_indice[1]);
+println!("i[2] = {:?}", vetor_indice[2]);
+<span class="boring">}</span></code></pre>
+<p><code>let + index</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_indice_alfa: Vec&lt;&amp;str&gt; = vec!["x", "y"];
+let valor_alfa: &amp;str = vetor_indice_alfa[1];
+println!("Valor Alfa = {}", valor_alfa);
+<span class="boring">}</span></code></pre>
+<p><code>index + mut</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let mut vetor_indice: Vec&lt;&amp;str&gt; = vec!["A", "B", "C"];
+println!("{:#?}\n", vetor_indice);
+
+vetor_indice[1] = "b";
+println!("{:#?}", vetor_indice);
+<span class="boring">}</span></code></pre>
+<p><code>repeat</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_repeticao: Vec&lt;u8&gt; = vec![0; 5];
+println!("Vetor Repetição = {:#?}", vetor_repeticao);
+<span class="boring">}</span></code></pre>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_repeticao_str: Vec&lt;&amp;str&gt; = vec!["Erro"; 3];
+println!("Vetor Repetição = {:#?}", vetor_repeticao_str);
+<span class="boring">}</span></code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="métodos---parte-1-1"><a class="header" href="#métodos---parte-1-1">Métodos - Parte 1</a></h1>
+<p><code>.push()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// adiciona um elemento ao final
+let mut vetor_push_add: Vec&lt;u8&gt; = Vec::new();
+
+vetor_push_add.push(0);
+println!("{:?}", vetor_push_add);
+
+vetor_push_add.push(1);
+println!("{:?}", vetor_push_add);
+
+vetor_push_add.push(2);
+println!("{:?}", vetor_push_add);
+<span class="boring">}</span></code></pre>
+<p><code>.insert(indice, elemento)</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// adiciona um elemento em um índice específico, deslocando os outros para a direita
+let mut vetor_adicionar: Vec&lt;u8&gt; = Vec::new();
+
+vetor_adicionar.insert(0, 10);
+vetor_adicionar.insert(1, 20);
+
+println!(
+  "Vetor[0] = {:#?} \nVetor[1] = {:#?}",
+  vetor_adicionar[0], vetor_adicionar[1]
+);
+<span class="boring">}</span></code></pre>
+<blockquote>
+<p>Usar o método <code>.insert()</code> com um índice que não existe ou que não segue a ordem sequencial de índices pode causar um erro fatal (panic).</p>
+</blockquote>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// panic: índice fora dos limites — insert(10) falha pois o vetor só tem 1 elemento
+let mut vetor_adicionar: Vec&lt;u8&gt; = Vec::new();
+
+vetor_adicionar.insert(0, 10);
+vetor_adicionar.insert(10, 20);
+
+println!(
+  "Vetor[0] = {:#?} \nVetor[1] = {:#?}",
+  vetor_adicionar[0], vetor_adicionar[10]
+);
+<span class="boring">}</span></code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="métodos---parte-2-1"><a class="header" href="#métodos---parte-2-1">Métodos - Parte 2</a></h1>
+<p><code>.pop()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// remove o último elemento do vetor
+let mut vetor_deletar: Vec&lt;char&gt; = vec!['a', 'b', 'c', 'd'];
+println!("{:?}", vetor_deletar);
+
+vetor_deletar.pop();
+println!("{:?}", vetor_deletar);
+
+vetor_deletar.pop();
+println!("{:?}", vetor_deletar);
+<span class="boring">}</span></code></pre>
+<p><code>.remove(indice)</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// remove o elemento do indice especificado
+let mut vetor_deletar: Vec&lt;&amp;str&gt; = vec!["A", "B", "C", "D", "E"];
+println!("{:?}", vetor_deletar);
+
+vetor_deletar.remove(1);
+println!("{:?}", vetor_deletar);
+
+vetor_deletar.remove(3);
+println!("{:?}", vetor_deletar);
+<span class="boring">}</span></code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="métodos---parte-3"><a class="header" href="#métodos---parte-3">Métodos - Parte 3</a></h1>
+<p><code>.len()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// retorna o número de elementos
+let mut vetor_metodos: Vec&lt;u8&gt; = vec![1, 2, 3];
+println!("Tamanho: {}", vetor_metodos.len());
+<span class="boring">}</span></code></pre>
+<p><code>.capacity()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// retorna o número de elementos que o vetor pode armazenar
+// antes de precisar realocar a memória (crescer).
+let mut vetor_metodos: Vec&lt;char&gt; = Vec::with_capacity(3);
+println!("Capacidade: {}\n", vetor_metodos.capacity());
+
+vetor_metodos.push('a');
+vetor_metodos.push('b');
+
+println!("Capacidade: {}", vetor_metodos.capacity());
+println!("Tamanho: {}", vetor_metodos.len());
+<span class="boring">}</span></code></pre>
+<p><code>.is_empty()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// indica se o vetor contém elementos
+let vetor_metodos_vazio: Vec&lt;&amp;str&gt; = vec![];
+println!("{:?}", vetor_metodos_vazio.is_empty());
+<span class="boring">}</span></code></pre>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_metodos_preenchido: Vec&lt;&amp;str&gt; = vec!["a", "b", "c"];
+println!("{:?}", vetor_metodos_preenchido.is_empty());
+<span class="boring">}</span></code></pre>
+<p><code>.clear()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// remove todos os elementos de um vetor
+let mut vetor_metodos: Vec&lt;&amp;str&gt; = vec!["a", "b", "c"];
+println!("{:?}", vetor_metodos);
+
+vetor_metodos.clear();
+println!("{:?}", vetor_metodos.is_empty());
+<span class="boring">}</span></code></pre>
+<p><code>.contains()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// retorna true se o vetor contiver o elemento especificado
+let vetor_metodos: Vec&lt;&amp;str&gt; = vec!["a", "b", "c"];
+println!("{:?}", vetor_metodos.contains(&amp;"c"));
+<span class="boring">}</span></code></pre>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let vetor_metodos: Vec&lt;f32&gt; = vec![1., 7.];
+println!("{:?}", vetor_metodos.contains(&amp;6.));
+<span class="boring">}</span></code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="métodos---parte-4"><a class="header" href="#métodos---parte-4">Métodos - Parte 4</a></h1>
+<p><code>.first() e .last()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// retornam uma referência ao primeiro e ao último elemento
+let vetor_metodos: Vec&lt;&amp;str&gt; = vec!["a", "b", "c"];
+
+println!("{:?}", vetor_metodos.first());
+println!("{:?}", vetor_metodos.last());
+<span class="boring">}</span></code></pre>
+<p><code>[0] != .first()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// [0] - causa panic em tempo de execução
+let vetor_metodos: Vec&lt;&amp;str&gt; = vec![];
+println!("{:?}", vetor_metodos[0]); 
+<span class="boring">}</span></code></pre>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// first() - retorna none
+let vetor_metodos: Vec&lt;&amp;str&gt; = vec![];
+println!("{:?}", vetor_metodos.first());
+<span class="boring">}</span></code></pre>
+<p><code>.swap(indice_a, indice_b)</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// troca a posição de dois elementos dentro do vetor
+let mut vetor_metodos: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d"];
+vetor_metodos.swap(0, 3); 
+println!("{:?}", vetor_metodos);
+<span class="boring">}</span></code></pre>
+<p><code>.reverse()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// inverte a ordem de todos os elementos no vetor
+let mut vetor_metodos: Vec&lt;char&gt; = vec!['1', '2', '3', '4'];
+vetor_metodos.reverse();
+println!("{:?}", vetor_metodos);
+<span class="boring">}</span></code></pre>
+<p><code>[i..n].reverse()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// inverte apenas uma seção (slice) do vetor
+let mut vetor_metodos: Vec&lt;char&gt; = vec!['1', '2', '3', '4', '5', '6'];
+vetor_metodos[3..5].reverse();
+println!("{:?}", vetor_metodos);
+<span class="boring">}</span></code></pre>
+<p><code>sort()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// implementa uma ordenação estável
+let mut vetor_metodos: Vec&lt;char&gt; = vec!['6', '2', '4', '1', '3', '5'];
+vetor_metodos.sort();
+println!("{:?}", vetor_metodos);
+<span class="boring">}</span></code></pre>
+<p><code>sort_unstable()</code></p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// implementa uma ordenação instável, é mais rápida
+let mut vetor_metodos: Vec&lt;char&gt; = vec!['6', '2', '4', '1', '3', '5'];
+vetor_metodos.sort_unstable(); 
+println!("{:?}", vetor_metodos);
+<span class="boring">}</span></code></pre>
+<blockquote>
+<p>Nota: Embora <code>.sort()</code> e <code>.sort_unstable()</code> gerem resultados semelhantes para elementos simples, eles são recomendados em situações diferentes.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="questões---vetor"><a class="header" href="#questões---vetor">Questões - Vetor</a></h1>
+<hr>
+<p>01 - Crie um vetor vazio de inteiros em Rust.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;u8&gt; = vec![];
+    println!("{:?}", vetor);
+}</code></pre>
+</details>
+<p>02 - Crie um vetor contendo os números de 1 a 4.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;u8&gt; = vec![1, 2, 3, 4];
+    println!("{:?}", vetor);   
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {    
+    let vetor: Vec&lt;u8&gt; = (1..=4).collect();
+    println!("{:?}", vetor);    
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor: Vec&lt;u8&gt; = vec![];
+    vetor.push(1);
+    vetor.push(2);
+    vetor.push(3);
+    vetor.push(4);
+    println!("{:?}", vetor);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;u8&gt; = Vec::from([1, 2, 3, 4]);
+    println!("{:?}", vetor);
+}</code></pre>
+</details>
+<p>03 - Crie um vetor contendo os números de 1 a 10 e imprima cada elemento usando um loop.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main () {
+    let vetor: Vec&lt;u8&gt; = (1..=10).collect();
+
+    for i in &amp;vetor {
+        println!("{:?}", i);
+    }
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main () {
+    let vetor: Vec&lt;u8&gt; = (1..=10).collect();
+    let mut i = 0;
+
+    while i &lt; vetor.len() {
+        println!("{:?}", vetor[i]);
+        i += 1;
+    }
+}</code></pre>
+</details>
+<p>04 - Crie um vetor vazio e solicite ao usuário 3 valores inteiros. Adicione esses valores ao vetor e imprima o resultado final.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn main() {
+    let mut vetor_entrada: Vec&lt;i8&gt; = vec![];
+
+    while vetor_entrada.len() &lt; 3 {
+        println!("Digite o novo número {}/3: ", vetor_entrada.len() + 1);
+        let mut entrada = String::new();
+
+        match io::stdin().read_line(&amp;mut entrada) {
+            Err(_) =&gt; {
+                println!("Erro na leitura de dados!");
+            }
+            Ok(_) =&gt; match entrada.trim().parse::&lt;i8&gt;() {
+                Ok(numero) =&gt; {
+                    vetor_entrada.push(numero);
+                    println!("Número {} adicionado!\n", numero);
+                }
+                Err(_) =&gt; {
+                    println!("'{}' não é um número válido!", entrada.trim());
+                }
+            },
+        }
+    }
+    println!("Vetor completo: {:?}", vetor_entrada);
+}</code></pre>
+</details>
+<p>05 - Crie um programa que contenha pelo menos 3 numeros decimais e retorna a soma e multiplicacao dos elementos, usando o sum e product. Exemplo: [3.2, 5.8, 1.2]</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;f32&gt; = vec![3.2, 5.8, 1.2];
+    let soma: f32 = vetor.iter().sum();
+    let produto: f32 = vetor.iter().product();
+    println!("Soma = {:.2}", soma);
+    println!("Produto = {:.2}", produto);
+}</code></pre>
+</details>
+<p>06 - Crie um programa que contenha pelo menos 3 numeros decimais e retorna a soma, subtracao, multiplicacao e divisao dos elementos, usando um loop. Exemplo: [3.2, 5.8, 1.2]</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada: Vec&lt;f64&gt; = vec![3.2, 5.8, 1.2];
+    let mut resultado: f64 = 0.0;
+
+    for &amp;i in &amp;vetor_entrada {
+        resultado += i;
+    }
+
+    println!("Soma = {:?}", resultado);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada_sub: Vec&lt;f64&gt; = vec![3.2, 5.8, 1.2];
+    let mut resultado: f64 = vetor_entrada_sub[0];
+    let mut i = 1;
+
+    while i &lt; vetor_entrada_sub.len() {
+        resultado -= vetor_entrada_sub[i];
+        i += 1;
+    }
+    println!("Subtração = {:?}", resultado);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada_mult: Vec&lt;f64&gt; = vec![3.2, 5.8, 1.2];
+    let mut resultado: f64 = vetor_entrada_mult[0];
+    let mut i = 1;
+
+    loop {
+        resultado *= vetor_entrada_mult[i];
+        i += 1;
+
+        if i &gt;= vetor_entrada_mult.len() {
+            break;
+        }
+    }
+
+    println!("Multiplicação = {:.2}", resultado);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada_div: Vec&lt;f64&gt; = vec![3.2, 5.8, 1.2];
+    let mut resultado = vetor_entrada_div[0];
+
+    for &amp;i in &amp;vetor_entrada_div[1..] {
+        resultado /= i;
+    }
+
+    println!("Divisão = {:.2}", resultado);
+}</code></pre>
+</details>
+<p>07 - Crie um vetor com os valores [“a”, “b”, “c”, “d”] e remova os dois últimos elementos. Imprima o vetor resultante.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d"];
+    vetor_entrada.pop();
+    vetor_entrada.pop();
+    println!("{:?}", vetor_entrada);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d"];
+    vetor_entrada.remove(3);
+    vetor_entrada.remove(2);
+    println!("{:?}", vetor_entrada);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d"];
+    vetor_entrada.truncate(2);
+    println!("{:?}", vetor_entrada);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d"];
+    vetor_entrada.drain(2..);
+    println!("{:?}", vetor_entrada);
+}</code></pre>
+</details>
+<p>08 - Crie um vetor com alguns valores e adicione dois novos elementos ao vetor. Adicione tambem usando um índice específico (por exemplo, (2, 0)).</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_entrada: Vec&lt;u8&gt; = vec![10, 20, 30, 40];
+    vetor_entrada.push(90);
+    println!("{:?}", vetor_entrada);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_entrada: Vec&lt;u8&gt; = vec![10, 20, 30, 40];
+    vetor_entrada.insert(2, 70);
+    println!("{:?}", vetor_entrada);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_entrada: Vec&lt;u8&gt; = vec![10, 20, 30, 40];
+    vetor_entrada.extend([50, 60, 70]);
+    println!("{:?}", vetor_entrada);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_a: Vec&lt;u8&gt; = vec![10, 20, 30];
+    let mut vetor_b: Vec&lt;u8&gt; = vec![40, 50, 60];
+    vetor_a.append(&amp;mut vetor_b);
+    println!("{:?}", vetor_a);
+    println!("{:?}", vetor_b);
+}</code></pre>
+</details>
+<p>09 - Crie um vetor de inteiros, imprima-o e solicite ao usuário um valor e remova a primeira ocorrência desse valor do vetor e imprima o resultado.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn main() {
+    let mut vetor: Vec&lt;u8&gt; = vec![2, 4, 6, 8, 10, 12];
+    println!("{:?}", vetor);
+
+    let mut entrada: String = String::new();
+    io::stdin()
+        .read_line(&amp;mut entrada)
+        .expect("Erro na entrada de dados!");
+
+    let num: u8 = entrada.trim().parse().expect("Erro ao converter dados!");
+
+    for i in (0..vetor.len()).rev() {
+        if vetor[i] == num {
+            vetor.remove(i);
+            break;
+        }
+    }
+
+    println!("\n{:?}", vetor);
+}</code></pre>
+</details>
+<blockquote>
+<p>Começando do início: Se você remover um elemento, todos os elementos seguintes se movem para a frente e você perde o controle do índice: (0 → 5).</p>
+</blockquote>
+<blockquote>
+<p>Começando do fim: Você remove de trás para frente, e os elementos que estão na frente permanecem no mesmo lugar: (5 → 0).</p>
+</blockquote>
+<p>10 - Crie um vetor de strings e solicite ao usuário um valor. Verifique se esse valor está presente no vetor e exiba uma mensagem apropriada.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn main() {
+    let vetor: Vec&lt;&amp;str&gt; = vec![
+        "Boa Noite Punpun",
+        "Alice no País das Maravilhas",
+        "Gravity Falls",
+        "Frankenstein",
+        "Musashi",
+    ];
+
+    println!("Digite o título do livro:");
+    let mut entrada: String = String::new();
+    io::stdin()
+        .read_line(&amp;mut entrada)
+        .expect("Erro na entrada de dados!");
+
+    let entrada = entrada.trim().to_lowercase();
+    let mut livro: &amp;str = "Livro não encontrado!";
+
+    for i in &amp;vetor {
+        if i.to_lowercase() == entrada {
+            // if i.to_lowercase().contains(&amp;input) {
+            livro = "Livro encontrado!";
+            break;
+        }
+    }
+    println!("\n{}", livro)
+}</code></pre>
+</details>
+<blockquote>
+<p>.contains(&amp;input): o resultado será diferente porque a busca considera qualquer palavra.</p>
+</blockquote>
+<p>11 - Dado um vetor com pelo menos 4 elementos, imprima os 2 primeiros e os 2 últimos valores.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d", "e", "f"];
+    println!("{:?}", vetor_entrada[0]);
+    println!("{:?}", vetor_entrada[1]);
+
+    let mut vetor_invertido = vetor_entrada.clone();
+    vetor_invertido.reverse();
+    println!("{:?}", vetor_invertido[0]);
+    println!("{:?}", vetor_invertido[1]);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d", "e", "f"];
+    let tam = vetor_entrada.len();
+
+    println!("{:?}", vetor_entrada[0]);
+    println!("{:?}", vetor_entrada[1]);
+    println!("{:?}", vetor_entrada[tam - 2]);
+    println!("{:?}", vetor_entrada[tam - 1]);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d", "e", "f"];
+    let tam = vetor_entrada.len();
+
+    println!("{:?}", &amp;vetor_entrada[..2]);
+    println!("{:?}", &amp;vetor_entrada[tam - 2..]);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d", "e", "f"];
+    let mut contador = 0;
+
+    for i in &amp;vetor_entrada {
+        println!("{:?}", i);
+        contador += 1;
+
+        if contador &gt;= 2 {
+            break;
+        }
+    }
+
+    vetor_entrada.reverse();
+    contador = 0;
+
+    for i in &amp;vetor_entrada {
+        println!("{:?}", i);
+        contador += 1;
+
+        if contador &gt;= 2 {
+            break;
+        }
+    }
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada: Vec&lt;&amp;str&gt; = vec!["a", "b", "c", "d", "e", "f"];
+
+    for i in &amp;vetor_entrada[..2] {
+        println!("{:?}", i);
+    }
+
+    for i in &amp;vetor_entrada[vetor_entrada.len() - 2..] {
+        println!("{:?}", i);
+    }
+}</code></pre>
+</details>
+<p>12 - Encontre e retorne o maior valor do vetor: [27, 3, 16, 8, 12, 7, 2, 19].</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor: Vec&lt;u8&gt; = vec![27, 3, 16, 8, 12, 7, 2, 19];
+    vetor.sort();
+    vetor.reverse();
+    println!("{:?}", vetor[0]);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;u8&gt; = vec![27, 3, 16, 8, 12, 7, 2, 19];
+    println!("{:?}", vetor.iter().max());
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada: Vec&lt;u8&gt; = vec![27, 3, 16, 8, 12, 7, 2, 19];
+    let mut valor = &amp;vetor_entrada[0];
+
+    for i in &amp;vetor_entrada {
+        if i &gt; valor {
+            valor = i;
+        }
+    }
+
+    println!("{:?}", valor);
+}</code></pre>
+</details>
+<p>13 - Copie os dados do vetor a seguir para outro vetor vazio: vector_a = [10, 20, 30, 40].</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main () {
+    let vetor_a: Vec&lt;u8&gt; = vec![10, 20, 30, 40];
+    let vetor_b = vetor_a.clone();
+    
+    println!("{:?}", vetor_a);
+    println!("{:?}", vetor_b);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main () {
+    let vetor_a: Vec&lt;u8&gt; = vec![10, 20, 30, 40];
+    let vetor_b: Vec&lt;u8&gt; = vetor_a.to_vec();
+
+    println!("{:?}", vetor_a);
+    println!("{:?}", vetor_b);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main () {
+    let vetor_a: Vec&lt;u8&gt; = vec![10, 20, 30, 40];
+    let vetor_b: Vec&lt;u8&gt; = vetor_a.iter().copied().collect();
+
+    println!("{:?}", vetor_a);
+    println!("{:?}", vetor_b);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main () {
+    let vetor_a: Vec&lt;u8&gt; = vec![10, 20, 30, 40];
+    let mut vetor_b: Vec&lt;u8&gt; = Vec::new();
+    vetor_b.extend(&amp;vetor_a);
+
+    println!("{:?}", vetor_a);
+    println!("{:?}", vetor_b);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main () {
+    let vetor_a: Vec&lt;u8&gt; = vec![10, 20, 30, 40];
+    let mut vetor_b: Vec&lt;u8&gt; = Vec::new();
+
+    for i in &amp;vetor_a {
+        vetor_b.push(*i);
+    }
+
+    println!("{:?}", vetor_a);
+    println!("{:?}", vetor_b);
+}</code></pre>
+</details>
+<p>14 - Escreva um código que dobra o valor de todos os elementos de um vetor e adicione a outro vetor.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada: Vec&lt;i16&gt; = vec![27, 3, 16, 8, 12, 7, 2, 19];
+    let mut vetor: Vec&lt;i16&gt; = vec![];
+
+    for i in &amp;vetor_entrada {
+        vetor.push(i * 2);
+    }
+
+    println!("{:?}", vetor_entrada);
+    println!("{:?}", vetor);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor_entrada: Vec&lt;i16&gt; = vec![27, 3, 16, 8, 12, 7, 2, 19];
+    let mut vetor: Vec&lt;i16&gt; = vetor_entrada.clone();
+
+    for i in 0..vetor.len() {
+        vetor[i] *= 2;
+    }
+
+    println!("Vetor 01 = {:?} \nVetor 02 = {:?}", vetor_entrada, vetor);
+}</code></pre>
+</details>
+<p>15 - Escreva um codigo que recebe um vetor de inteiros e retorna um novo vetor contendo apenas os valores pares.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;u8&gt; = vec![1, 2, 3, 4, 5, 6, 7];
+    let mut vetor_pares: Vec&lt;u8&gt; = vec![];
+
+    for i in &amp;vetor {
+        if i % 2 == 0 {
+            vetor_pares.push(*i);
+        }
+    }
+
+    println!("{:?}", vetor);
+    println!("{:?}", vetor_pares);
+}</code></pre>
+</details>
+<p>16 - Crie um vetor a parti do vetor a seguir e converta todos os dados para Lowercase ou Uppercase. Vec =  A, b, C, d, E, f, G.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;&amp;str&gt; = vec!["A", "b", "C", "d", "E", "f", "G"];
+    let mut vetor_minusculo: Vec&lt;String&gt; = Vec::new();
+
+    for i in &amp;vetor {
+        vetor_minusculo.push(i.to_lowercase());
+    }
+
+    println!("{:?}", vetor);
+    println!("{:?}", vetor_minusculo);
+}</code></pre>
+</details>
+<p>17 - A parti do vetor a seguir: [“a”, “d”, “x”, “y”, “a”, “u”, “t”, “y”, “o”, “e”, “p”, “b”, “x”, “q”, “e”], crie um novo vetor com todos os valores repetidos.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;&amp;str&gt; = vec![
+        "a", "d", "x", "y", "a", "u", "t", "y", "o", "e", "p", "b", "x", "q", "e",
+    ];
+    let mut vetor_duplicados = Vec::new();
+
+    println!("{:?}", vetor);
+
+    for i in 0..vetor.len() {
+        for j in (i + 1)..vetor.len() {
+            if vetor[i] == vetor[j] {
+                vetor_duplicados.push(vetor[i]);
+            }
+        }
+    }
+    
+    println!("{:?}", vetor_duplicados);
+}</code></pre>
+</details>
+<p>18 - Crie um codigo que pega todos os elementos repetidos de um vetor e adiciona a um vetor vazio. Vetor = “a”, “a”, “a”, “b”, “b”, “c”, “d”, “d”, “d”, “e”, “e”, “e”, “f”, “g”.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;&amp;str&gt; = vec![
+        "a", "a", "a", "b", "b", "c", "d", "d", "d", "e", "e", "e", "f", "g",
+    ];
+    let mut vetor_duplicados = Vec::new();
+
+    println!("{:?}", vetor);
+
+    for i in 0..vetor.len() {
+        if vetor_duplicados.contains(&amp;vetor[i]) {
+            continue;
+        }
+
+        for j in (i + 1)..vetor.len() {
+            if vetor[i] == vetor[j] {
+                vetor_duplicados.push(vetor[i]);
+                break;
+            }
+        }
+    }
+
+    println!("{:?}", vetor_duplicados);
+}</code></pre>
+<pre class="playground"><code class="language-rust">fn main() {
+    let vetor: Vec&lt;&amp;str&gt; = vec![
+        "a", "a", "a", "b", "b", "c", "d", "d", "d", "e", "e", "e", "f", "g",
+    ];
+    let mut vetor_duplicados = Vec::new();
+
+    println!("{:?}", vetor);
+
+    for i in 0..vetor.len() {
+        for j in (i + 1)..vetor.len() {
+            if vetor[i] == vetor[j] {
+                if !vetor_duplicados.contains(&amp;vetor[i]) {
+                    vetor_duplicados.push(&amp;vetor[i])
+                };
+            }
+        }
+    }
+
+    println!("{:?}", vetor_duplicados);
+}</code></pre>
+</details>
+<p>19 - Crie uma solução que reverte a ordem dos elementos de um vetor usando o método .reverse().</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut vetor: Vec&lt;&amp;str&gt; = vec!["a", "e", "i", "o", "u"];
+    println!("{:?}", vetor);
+
+    vetor.reverse();
+    println!("{:?}", vetor);
+}</code></pre>
+</details>
+<p>20 - Crie um codigo que divide um vetor em dois no índice especificado pelo usuário, retornando ambas as partes.</p>
+<p><a href="#questões---vetor">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn main() {
+    let vetor: Vec&lt;&amp;str&gt; = vec!["a", "c", "e", "g", "i", "k", "m", "o", "q"];
+    println!("{:?}", vetor);
+
+    let mut vetor_parte1: Vec&lt;&amp;str&gt; = Vec::new();
+    let mut vetor_parte2: Vec&lt;&amp;str&gt; = Vec::new();
+
+    println!("\nDigite o índice do vetor:");
+    let mut entrada: String = String::new();
+    io::stdin()
+        .read_line(&amp;mut entrada)
+        .expect("Erro na entrada de dados!");
+    let indice_vetor: usize = entrada.trim().parse().expect("Erro ao converter dados!");
+
+    for i in 0..vetor.len() {
+        if i &lt; indice_vetor {
+            vetor_parte1.push(vetor[i]);
+        } else {
+            vetor_parte2.push(vetor[i]);
+        }
+    }
+
+    println!("\n{:?}", vetor_parte1);
+    println!("{:?}", vetor_parte2);
+}</code></pre>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn main() {
+    let vetor: Vec&lt;&amp;str&gt; = vec!["a", "c", "e", "g", "i", "k", "m", "o", "q"];
+    println!("{:?}", vetor);
+
+    let _vetor_parte1: Vec&lt;&amp;str&gt; = Vec::new();
+    let _vetor_parte2: Vec&lt;&amp;str&gt; = Vec::new();
+
+    println!("\nDigite o índice do vetor:");
+    let mut entrada: String = String::new();
+    io::stdin()
+        .read_line(&amp;mut entrada)
+        .expect("Erro na entrada de dados!");
+    let indice_vetor: usize = entrada.trim().parse().expect("Erro ao converter dados!");
+
+    // o método split_at() retorna duas fatias (slices) &amp;[&amp;str]
+    let (vetor_parte1, vetor_parte2) = vetor.split_at(indice_vetor);
+
+    println!("\nParte 1 (Índices &lt; {}): {:?}", indice_vetor, vetor_parte1);
+    println!("Parte 2 (Índices &gt;= {}): {:?}", indice_vetor, vetor_parte2);
+}</code></pre>
+</details>
 
                     </main>
 
@@ -6176,11 +7077,11 @@ fn main() {
 
         <script src="elasticlunr-ef4e11c1.min.js"></script>
         <script src="mark-09e88c2c.min.js"></script>
-        <script src="searcher-c2a407aa.js"></script>
+        <script src="searcher-09f2665d.js"></script>
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-a0b12cfe.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
