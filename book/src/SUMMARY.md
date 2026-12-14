@@ -69,3 +69,12 @@
     * [Questões - For](05-control-flow/questions-for.md)
     * [Match](05-control-flow/match.md)
     * [Questões - Match](05-control-flow/questions-match.md)
+
+* [Vetor](06-vector/README.md)
+    * [Introdução](06-vector/vector.md)
+    * [Index (Índice)](06-vector/index-vector.md)
+    * [Métodos - Parte 1](06-vector/methods-part1.md)
+    * [Métodos - Parte 2](06-vector/methods-part2.md)
+    * [Métodos - Parte 3](06-vector/methods-part3.md)
+    * [Métodos - Parte 4](06-vector/methods-part4.md)
+    * [Perguntas](06-vector/questions.md)
