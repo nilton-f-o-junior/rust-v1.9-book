@@ -6,10 +6,10 @@
 
 <p align="center">
    <a href="https://rust-v1-9-book.vercel.app/">
-  <img src="https://img.shields.io/badge/Status-Cap%C3%ADtulos%201--6-blue" alt="Status">
+  <img src="https://img.shields.io/badge/Status-Cap%C3%ADtulos%201--10-blue" alt="Status">
 </a>
 <a href="https://rust-v1-9-book.vercel.app/">
-  <img src="https://img.shields.io/badge/Atualizado-31%2F08%2F26-orange" alt="Última Atualização">
+  <img src="https://img.shields.io/badge/Atualizado-25%2F12%2F26-orange" alt="Última Atualização">
 </a>
 </p>
 
@@ -62,11 +62,12 @@ Acesse: https://rust-v1-9-book.vercel.app/
 - 5.1. Operadores Aritméticos
 - 5.2. Operadores de Atribuição
 - 5.3. Precedência
-- 5.4. Operadores Lógicos
-- 5.5. String e &str
-- 5.6. Tuplas
-- 5.7. Arrays
-- 5.8. Questões
+- 5.4. Comparação
+- 5.5. Lógicos
+- 5.6. String e &str
+- 5.7. Tuplas
+- 5.8. Arrays
+- 5.9. Questões
 
 ### 6. String e &str
 - 6.1. Strings
@@ -89,6 +90,35 @@ Acesse: https://rust-v1-9-book.vercel.app/
 - 7.10. Questões - For
 - 7.11. Match
 - 7.12. Questões - Match
+
+### 8. Vetor
+- 8.1. Introdução
+- 8.2. Index (Índice)
+- 8.3. Métodos - Parte 1
+- 8.4. Métodos - Parte 2
+- 8.5. Métodos - Parte 3
+- 8.6. Métodos - Parte 4
+- 8.7. Perguntas
+
+### 9. Constructs
+- 9.1. Struct
+- 9.2. Struct - Exemplo
+- 9.3. Impl
+- 9.4. Impl - Exemplo
+- 9.5. Enum
+- 9.6. Enum - Exemplo
+- 9.7. Traits
+- 9.8. Traits - Exemplo
+- 9.9. Perguntas
+
+### 10. Funções e Módulos
+- 10.1. Funções
+- 10.2. Funções - Entrada
+- 10.3. Expressão
+- 10.4. Módulos - Inline
+- 10.5. Módulos - Extern
+- 10.6. Módulos - mod.rs
+- 10.7. Perguntas
 
 ## 🎯 Para Quem é Este Livro?
 

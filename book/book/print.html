@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cdb503eb.js";
+            window.path_to_searchindex_js = "searchindex-e7c5740a.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-f90f9efe.js"></script>
+        <script src="toc-8b0005ba.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -7027,6 +7027,2065 @@ fn main() {
     println!("\nParte 1 (Índices &lt; {}): {:?}", indice_vetor, vetor_parte1);
     println!("Parte 2 (Índices &gt;= {}): {:?}", indice_vetor, vetor_parte2);
 }</code></pre>
+</details>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="construtos"><a class="header" href="#construtos">Construtos</a></h1>
+<p>Este capítulo apresenta os blocos de construção fundamentais para a criação de tipos personalizados e a definição de seu comportamento.</p>
+<ul>
+<li><code>struct</code> para agrupar dados relacionados;</li>
+<li><code>enum</code> para representar valores que podem ser uma de várias possibilidades;</li>
+<li><code>impl</code> para adicionar métodos aos seus tipos;</li>
+<li><code>trait</code> para definir um comportamento compartilhado que múltiplos tipos podem implementar.</li>
+</ul>
+<p>Você encontrará questões práticas para reforçar sua compreensão destes conceitos de programação fundamentais.</p>
+<blockquote>
+<p>É mais fácil do que parece!</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="struct"><a class="header" href="#struct">Struct</a></h1>
+<p>Uma estrutura de dados que agrupa valores relacionados.</p>
+<p><code>named fields (campos nomeados)</code></p>
+<pre class="playground"><code class="language-rust">struct Pessoa {
+    nome: String,
+    idade: u8,
+}
+
+fn main() {
+    let cliente = Pessoa {
+        nome: String::from("Charlie Brown"),
+        idade: 8,
+    };
+
+    println!("Nome: {}\nIdade: {}", cliente.nome, cliente.idade);
+}</code></pre>
+<p><code>nested structure (estrutura aninhada)</code></p>
+<pre class="playground"><code class="language-rust">struct Endereco {
+    cidade: String,
+    cep: String,
+    numero: u16,
+}
+
+struct Pessoa {
+    nome: String,
+    idade: u8,
+    endereco: Endereco,
+}
+
+fn main() {
+    let cliente = Pessoa {
+        nome: String::from("Roger"),
+        idade: 40,
+        endereco: Endereco {
+            cidade: String::from("Bahia"),
+            cep: String::from("000-000-00"),
+            numero: 244,
+        },
+    };
+
+    println!(
+        "Dados do Cliente: \nNome: {}\nIdade: {}\nCidade: {}\nCEP: {}\nNúmero: {}",
+        cliente.nome,
+        cliente.idade,
+        cliente.endereco.cidade,
+        cliente.endereco.cep,
+        cliente.endereco.numero
+    );
+}</code></pre>
+<p><code>struct tupla</code></p>
+<pre class="playground"><code class="language-rust">struct Cor(u8, u8, u8);
+
+fn main() {
+    let cor_rgb_vermelho = Cor(250, 128, 114);
+    let cor_rgb_azul = Cor(135, 206, 235);
+
+    println!(
+        "Cor Vermelha: ({},{},{}) \nCor Azul: ({},{},{})",
+        cor_rgb_vermelho.0,
+        cor_rgb_vermelho.1,
+        cor_rgb_vermelho.2,
+        cor_rgb_azul.0,
+        cor_rgb_azul.1,
+        cor_rgb_azul.2,
+    )
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="struct---exemplo"><a class="header" href="#struct---exemplo">Struct - Exemplo</a></h1>
+<pre class="playground"><code class="language-rust">#[derive(Clone)]
+struct Livro {
+    titulo: String,
+    autor: String,
+    editora: String,
+    ano: u16,
+    paginas: u16,
+}
+
+struct Loja {
+    nome: String,
+    livros: Vec&lt;Livro&gt;,
+}
+
+fn main() {
+    let livro_a = Livro {
+        titulo: String::from("O Construtor de Pontes"),
+        autor: String::from("Markus Zusak"),
+        editora: String::from("Intrínseca"),
+        ano: 2019,
+        paginas: 528,
+    };
+
+    let livro_b = Livro {
+        titulo: String::from("Alice no País das Maravilhas"),
+        autor: String::from("Lewis Carroll"),
+        editora: String::from("Darkside Books"),
+        ano: 2019,
+        paginas: 208,
+    };
+
+    let loja_a = Loja {
+        nome: String::from("Amazon"),
+        livros: vec![livro_a, livro_b.clone()],
+    };
+
+    let loja_b = Loja {
+        nome: String::from("Darkside Books"),
+        livros: vec![livro_b.clone()],
+    };
+
+    println!("-- Livros --");
+    println!(
+        "Loja: {} \nLivro: {} \nAutor: {} \nPáginas: {} \nEditora: {} \nAno: {}",
+        loja_b.nome, livro_b.titulo, livro_b.autor, livro_b.paginas, livro_b.editora, livro_b.ano,
+    );
+
+    for (_indice, livro) in loja_a.livros.iter().enumerate() {
+        println!("\nLoja: {}", loja_a.nome);
+        println!("Livro: {}", livro.titulo);
+        println!("Autor: {}", livro.autor);
+        println!("Páginas: {}", livro.paginas);
+        println!("Editora: {}", livro.editora);
+        println!("Ano: {}", livro.ano);
+    }
+}</code></pre>
+<blockquote>
+<p>O mesmo livro está sendo usado em duas lojas diferentes. Isso causaria um erro de posse (<em>ownership</em>) no Rust, então adicionamos <code>#[derive(Clone)]</code> para poder clonar os dados. Se você remover esta linha, o código não irá compilar. Mais tarde, veremos outras maneiras de resolver isso.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="impl"><a class="header" href="#impl">Impl</a></h1>
+<p>Você cria a estrutura de dados com struct e, em seguida, usa impl para definir o que essa estrutura pode fazer.</p>
+<p><code>impl</code></p>
+<pre class="playground"><code class="language-rust">struct Coordenada {
+      x: f32,
+      y: f32,
+
+}
+
+impl Coordenada {
+    
+    fn coordenada_x(&amp;self) {
+        println!("Ponto X: {}", self.x);
+    }
+
+    fn coordenada_y(&amp;self) {
+        println!("Ponto Y: {}", self.y);
+    }
+
+    fn nova_coordenada(x: f32, y: f32) -&gt; Coordenada {
+        Coordenada { x, y }
+    }
+}
+
+fn main() {  
+    let coordenada_inicial = Coordenada::nova_coordenada(10., 10.);
+
+    coordenada_inicial.coordenada_x();
+    coordenada_inicial.coordenada_y();
+}</code></pre>
+<p><code>sem impl</code></p>
+<pre class="playground"><code class="language-rust">struct Coordenada {
+    x: f32,
+    y: f32,
+}
+
+fn coordenada_x(ponto: &amp;Coordenada) {
+    println!("Ponto X: {}", ponto.x);
+}
+
+fn coordenada_y(ponto: &amp;Coordenada) {
+    println!("Ponto Y: {}", ponto.y);
+}
+
+fn nova_coordenada(x: f32, y: f32) -&gt; Coordenada {
+    Coordenada { x, y }
+}
+
+fn main() {
+    let coordenada_inicial = nova_coordenada(10., 10.);
+    coordenada_x(&amp;coordenada_inicial);
+    coordenada_y(&amp;coordenada_inicial);
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="impl---exemplo"><a class="header" href="#impl---exemplo">Impl - Exemplo</a></h1>
+<p><code>impl</code></p>
+<pre class="playground"><code class="language-rust">struct Usuario {
+    nome: String,
+    senha: String,
+    logado: bool,
+}
+
+impl Usuario {
+   
+    fn novo_usuario(nome: String, senha: String) -&gt; Usuario {
+        Usuario {
+            nome,
+            senha,
+            logado: false,
+        }
+    }
+
+   fn fazer_login(&amp;mut self, senha_inserida: String) -&gt; bool {
+        if self.senha == senha_inserida {
+            self.logado = true;
+            println!("Login realizado com sucesso!");
+            true
+        } else {
+            println!("Verifique as informações inseridas!");
+            false
+        }
+    }
+  
+    fn esta_logado(&amp;self) -&gt; bool {
+        self.logado
+    }
+
+    fn esqueci_minha_senha(&amp;mut self, senha_antiga: String, nova_senha: String) {
+        if self.senha == senha_antiga {
+            self.senha = nova_senha;
+            println!("Senha alterada com sucesso!");
+        } else {
+            println!("Senha antiga incorreta!");
+        }
+    }
+}
+
+fn main() {
+
+    let mut usuario = Usuario::novo_usuario(String::from("Rodolfo"), String::from("admin"));
+    usuario.fazer_login(String::from("admin"));
+
+    if usuario.esta_logado() {
+        println!("Login realizado com sucesso!");
+    }
+
+    usuario.esqueci_minha_senha(String::from("admn"), String::from("1234"));
+    usuario.esta_logado();
+}</code></pre>
+<p><code>sem impl</code></p>
+<pre class="playground"><code class="language-rust">struct Usuario {
+    nome: String,
+    senha: String,
+    logado: bool,
+}
+
+fn novo_usuario(nome: String, senha: String) -&gt; Usuario {
+    Usuario {
+        nome,
+        senha,
+        logado: false,
+    }
+}
+
+fn fazer_login(usuario: &amp;mut Usuario, senha_inserida: String) -&gt; bool {
+    if usuario.senha == senha_inserida {
+        usuario.logado = true;
+        println!("Login realizado com sucesso!");
+        true
+    } else {
+        println!("Verifique as informações inseridas!");
+        false
+    }
+}
+
+fn esta_logado(usuario: &amp;Usuario) -&gt; bool {
+    usuario.logado
+}
+
+fn esqueci_minha_senha(usuario: &amp;mut Usuario, senha_antiga: String, nova_senha: String) {
+    if usuario.senha == senha_antiga {
+        usuario.senha = nova_senha;
+        println!("Senha alterada com sucesso!");
+    } else {
+        println!("Senha antiga incorreta!");
+    }
+}
+
+fn main() {
+  
+    let mut usuario = novo_usuario(String::from("Rodolfo"), String::from("admin"));
+    fazer_login(&amp;mut usuario, String::from("admin"));
+
+    if esta_logado(&amp;usuario) {
+        println!("Login realizado com sucesso!");
+    }
+
+    esqueci_minha_senha(&amp;mut usuario, String::from("admn"), String::from("1234"));
+    esta_logado(&amp;usuario);
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="enum"><a class="header" href="#enum">Enum</a></h1>
+<p>Escolhe uma opção dentre várias opções possíveis (OU exclusivo).</p>
+<p>Exemplo: O pedido está ou em Espera, ou Em Trânsito, ou Entregue, ou Cancelado, mas nunca em mais de um estado ao mesmo tempo.</p>
+<pre class="playground"><code class="language-rust">enum StatusDoPedido {
+    Esperando,
+    EmTransito { codigo_rastreio: String },
+    Entregue { data: String },
+    Cancelado { motivo: String },
+}
+
+fn verificar_status(pedido: &amp;StatusDoPedido) {
+    
+    match pedido {
+        StatusDoPedido::Esperando =&gt; {
+            println!("Aguardando Processamento!");
+        }
+
+        StatusDoPedido::EmTransito { codigo_rastreio } =&gt; {
+            println!("Em Trânsito: {}", codigo_rastreio);
+        }
+
+        StatusDoPedido::Entregue { data } =&gt; {
+            println!("Entregue em: {}", data);
+        }
+
+        StatusDoPedido::Cancelado { motivo } =&gt; {
+            println!("Cancelado: {}", motivo);
+        }
+    }
+}
+
+fn main() {
+  
+    let pedido = StatusDoPedido::EmTransito {
+        codigo_rastreio: String::from("BR2345678"),
+    };
+
+    verificar_status(&amp;pedido);
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="enum---exemplo"><a class="header" href="#enum---exemplo">Enum - Exemplo</a></h1>
+<pre class="playground"><code class="language-rust">enum StatusDoPagamento {
+    Pendente,
+    Processando {
+        metodo_processamento: String,
+        valor: f64,
+    },
+    Aprovado {
+        id_transacao: String,
+        data: String,
+    },
+    Recusado {
+        codigo_erro: String,
+        motivo: String,
+    },
+    Estornado {
+        valor: f64,
+        data_estorno: String,
+    },
+}
+
+fn verificar_pagamento(pagamento: &amp;StatusDoPagamento) {
+    match pagamento {
+        StatusDoPagamento::Pendente =&gt; {
+            println!("Aguardando confirmação do pagamento.");
+        }
+
+        StatusDoPagamento::Processando {
+            metodo_processamento,
+            valor,
+        } =&gt; {
+            println!("Processando pagamento por: {}", metodo_processamento);
+            println!("Valor: R$ {:.2}", valor);
+        }
+
+        StatusDoPagamento::Aprovado {
+            id_transacao,
+            data,
+        } =&gt; {
+            println!("Pagamento aprovado!");
+            println!("ID da Transação: {}", id_transacao);
+            println!("Data: {}", data);
+        }
+
+        StatusDoPagamento::Recusado { codigo_erro, motivo } =&gt; {
+            println!("Pagamento recusado!");
+            println!("Código: {}", codigo_erro);
+            println!("Motivo: {}", motivo);
+        }
+
+        StatusDoPagamento::Estornado { valor, data_estorno } =&gt; {
+            println!("Pagamento Estornado!");
+            println!("Valor estornado: R$ {:.2}", valor);
+            println!("Data do estorno: {}", data_estorno);
+        }
+    }
+}
+
+fn main() {
+    // Exemplo 1
+    let pagamento1 = StatusDoPagamento::Pendente;
+    verificar_pagamento(&amp;pagamento1);
+    println!();
+
+    // Exemplo 2
+    let pagamento2 = StatusDoPagamento::Processando {
+        metodo_processamento: String::from("Cartão de Crédito"),
+        valor: 150.50,
+    };
+    verificar_pagamento(&amp;pagamento2);
+    println!();
+
+    // Exemplo 3
+    let pagamento3 = StatusDoPagamento::Aprovado {
+        id_transacao: String::from("TXN-224-987652"),
+        data: String::from("06/11/2025 17:00"),
+    };
+    verificar_pagamento(&amp;pagamento3);
+    println!();
+
+    // Exemplo 4
+    let pagamento4 = StatusDoPagamento::Recusado {
+        codigo_erro: String::from("ERRO-401"),
+        motivo: String::from("Saldo insuficiente"),
+    };
+    verificar_pagamento(&amp;pagamento4);
+    println!();
+
+    // Exemplo 5
+    let pagamento5 = StatusDoPagamento::Estornado {
+        valor: 150.50,
+        data_estorno: String::from("07/11/2025 08:10"),
+    };
+    verificar_pagamento(&amp;pagamento5);
+    println!();
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="trait"><a class="header" href="#trait">Trait</a></h1>
+<p>É como uma lista de habilidades (métodos) que você ensina a diferentes tipos. Todos eles precisam ter as mesmas habilidades, mas cada tipo as implementa à sua própria maneira. Isso permite escrever código genérico que funciona com qualquer tipo que possua essas habilidades.</p>
+<pre class="playground"><code class="language-rust">trait FazBarulho {
+    fn barulho(&amp;self) -&gt; String;
+}
+
+struct Cachorro;
+struct Gato;
+
+impl FazBarulho for Cachorro {
+    fn barulho(&amp;self) -&gt; String {
+        String::from("Au au!")
+    }
+}
+
+impl FazBarulho for Gato {
+    fn barulho(&amp;self) -&gt; String {
+        String::from("Miauuu!")
+    }
+}
+
+fn main() {
+    let cachorro = Cachorro;
+    let gato = Gato;
+
+    println!("{}", cachorro.barulho());
+    println!("{}", gato.barulho());
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="trait---exemplo"><a class="header" href="#trait---exemplo">Trait - Exemplo</a></h1>
+<pre class="playground"><code class="language-rust">trait MetodoDePagamento {
+    fn processar_pagamento(&amp;self, valor: f64) -&gt; Result&lt;String, String&gt;;
+
+    fn validar(&amp;self) -&gt; bool;
+
+    fn taxa(&amp;self) -&gt; f64;
+
+    fn valor_final(&amp;self, valor: f64) -&gt; f64 {
+        valor + (valor * self.taxa())
+    }
+}
+
+struct CartaoDeCredito {
+    numero: String,
+    portador_cartao: String,
+    data_validade: String,
+    cvv: String,
+}
+
+impl MetodoDePagamento for CartaoDeCredito {
+    fn processar_pagamento(&amp;self, valor: f64) -&gt; Result&lt;String, String&gt; {
+        if !self.validar() {
+            return Err(String::from("Cartão Inválido"));
+        }
+
+        let valor_com_taxa = self.valor_final(valor);
+        Ok(format!(
+            "Pagamento de R${:.2} processado no cartão ****{}",
+            valor_com_taxa,
+            &amp;self.numero[self.numero.len() - 4..],
+        ))
+    }
+
+    fn validar(&amp;self) -&gt; bool {
+        self.numero.len() == 16
+            &amp;&amp; !self.portador_cartao.is_empty()
+            &amp;&amp; !self.data_validade.is_empty()
+            &amp;&amp; self.cvv.len() == 3
+    }
+
+    fn taxa(&amp;self) -&gt; f64 {
+        0.029
+    }
+}
+
+struct Pix {
+    chave_pix: String,
+    tipo_chave: String,
+}
+
+impl MetodoDePagamento for Pix {
+    fn processar_pagamento(&amp;self, valor: f64) -&gt; Result&lt;String, String&gt; {
+        if !self.validar() {
+            return Err(String::from("Chave Pix Inválida"));
+        }
+
+        Ok(format!(
+            "Pix de R${:.2} enviado para {} ({})",
+            valor, self.chave_pix, self.tipo_chave
+        ))
+    }
+
+    fn validar(&amp;self) -&gt; bool {
+        !self.chave_pix.is_empty()
+    }
+
+    fn taxa(&amp;self) -&gt; f64 {
+        0.0
+    }
+}
+
+struct Boleto {
+    codigo_barras: String,
+    data_vencimento: String,
+}
+
+impl MetodoDePagamento for Boleto {
+    fn processar_pagamento(&amp;self, valor: f64) -&gt; Result&lt;String, String&gt; {
+        if !self.validar() {
+            return Err(String::from("Boleto Inválido"));
+        }
+
+        let valor_com_taxa = self.valor_final(valor);
+        Ok(format!(
+            "Boleto gerado para o valor de R${:.2}. Vencimento: {}",
+            valor_com_taxa, self.data_vencimento
+        ))
+    }
+
+    fn validar(&amp;self) -&gt; bool {
+        self.codigo_barras.len() == 47
+    }
+
+    fn taxa(&amp;self) -&gt; f64 {
+        2.50 / 100.0
+    }
+}
+
+struct Pedido {
+    id: u32,
+    itens: Vec&lt;String&gt;,
+    valor_total: f64,
+}
+
+impl Pedido {
+    fn novo_pedido(id: u32, itens: Vec&lt;String&gt;, valor_total: f64) -&gt; Self {
+        Pedido {
+            id,
+            itens,
+            valor_total,
+        }
+    }
+
+    fn finalizar_compra(&amp;self, metodo_pagamento: &amp;impl MetodoDePagamento) {
+        println!("\n --- Processar Pedido ---");
+        println!("Id: {:?}", self.id);
+        println!("Itens: {:?}", self.itens);
+        println!("Valor Total: R${:.2}", self.valor_total);
+
+        match metodo_pagamento.processar_pagamento(self.valor_total) {
+            Ok(mensagem) =&gt; println!("{}", mensagem),
+            Err(erro) =&gt; println!("{}", erro),
+        }
+    }
+}
+
+fn main() {
+    let pedido = Pedido::novo_pedido(
+        1004,
+        vec![
+            String::from("Pão"),
+            String::from("Banana"),
+            String::from("Café"),
+            String::from("Leite"),
+        ],
+        144.00,
+    );
+
+    let cartao = CartaoDeCredito {
+        numero: String::from("1234567891234567"),
+        portador_cartao: String::from("Rodolfo Porco"),
+        data_validade: String::from("08/32"),
+        cvv: String::from("123"),
+    };
+
+    pedido.finalizar_compra(&amp;cartao);
+
+    let pix = Pix {
+        chave_pix: String::from("rodolfo_pig@hotmail.com"),
+        tipo_chave: String::from("email"),
+    };
+
+    pedido.finalizar_compra(&amp;pix);
+
+    let boleto = Boleto {
+        codigo_barras: String::from("12345678912345678912345678912345678912345678912"),
+        data_vencimento: String::from("07/11/2025"),
+    };
+
+    pedido.finalizar_compra(&amp;boleto);
+
+    // inválido
+    println!("\n --- Processar Inválido ---");
+    let cartao_invalido = CartaoDeCredito {
+        numero: String::from("123"),
+        portador_cartao: String::from("Alice"),
+        data_validade: String::from("04/28"),
+        cvv: String::from("49"),
+    };
+
+    pedido.finalizar_compra(&amp;cartao_invalido);
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="questões---construtos"><a class="header" href="#questões---construtos">Questões - Construtos</a></h1>
+<hr>
+<p>01 - Crie uma struct chamada Livro com os seguintes campos:</p>
+<ul>
+<li>titulo (String);</li>
+<li>autor (String);</li>
+<li>paginas (u32).</li>
+</ul>
+<p>Em seguida, crie uma instância dessa struct e imprima seus valores.</p>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">struct Livro {
+    titulo: String,
+    autor: String,
+    paginas: u32,
+}
+
+fn main() {
+    let livro = Livro {
+        titulo: String::from("Overlord - O Rei Morto-vivo"),
+        autor: String::from("Kugane Maruyama"),
+        paginas: 272,
+    };
+
+    println!("Título: {}", livro.titulo);
+    println!("Autor: {}", livro.autor);
+    println!("Páginas: {}", livro.paginas);
+}</code></pre>
+</details>
+<blockquote>
+<p>Adicionando <code>#[derive(Debug)]</code> acima da struct Livro {}, você pode imprimir a struct inteira.</p>
+</blockquote>
+<p>02 - Crie uma struct Carro com os campos:</p>
+<ul>
+<li>marca (String);</li>
+<li>modelo (String);</li>
+<li>ano (u16).</li>
+</ul>
+<p>Use impl para criar uma função associada novo() para facilitar a criação de novos carros.</p>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">struct Carro {
+    marca: String,
+    modelo: String,
+    ano: u16,
+}
+
+impl Carro {
+    fn novo_carro(marca: String, modelo: String, ano: u16) -&gt; Self {
+        Carro { marca, modelo, ano }
+    }
+}
+
+fn main() {
+    let carro = Carro::novo_carro(String::from("Volkswagen"), String::from("Fusca"), 1959);
+
+    println!("Marca: {:?}", carro.marca);
+    println!("Modelo: {:?}", carro.modelo);
+    println!("Ano: {:?}", carro.ano);
+}</code></pre>
+</details>
+<p>03 - Crie duas structs:</p>
+<p>Endereco com:</p>
+<ul>
+<li>rua (String);</li>
+<li>numero (u16);</li>
+<li>cidade (String).</li>
+</ul>
+<p>Cliente com:</p>
+<ul>
+<li>nome (String);</li>
+<li>email (String);</li>
+<li>endereco (Endereco).</li>
+</ul>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct Endereco {
+    cidade: String,
+    rua: String,
+    numero: u16,
+}
+
+impl Endereco {
+    fn novo_endereco(cidade: String, rua: String, numero: u16) -&gt; Self {
+        Self {
+            cidade,
+            rua,
+            numero,
+        }
+    }
+}
+
+#[derive(Debug)]
+struct Cliente {
+    nome: String,
+    email: String,
+    endereco: Endereco,
+}
+
+impl Cliente {
+    fn novo_cliente(nome: String, email: String, endereco: Endereco) -&gt; Self {
+        Self {
+            nome,
+            email,
+            endereco,
+        }
+    }
+}
+
+fn main() {
+    let cliente = Cliente {
+        nome: String::from("Rodolfo Silva"),
+        email: String::from("rodolfo_silva@email.com"),
+        endereco: Endereco {
+            cidade: String::from("Manaus"),
+            rua: String::from("Rua das Flores"),
+            numero: 654,
+        },
+    };
+
+    println!("{:#?}", cliente);
+}</code></pre>
+</details>
+<p>04 - Crie uma struct Contador com um único campo:</p>
+<ul>
+<li>valor (i32)</li>
+</ul>
+<p>Implemente três métodos:</p>
+<ul>
+<li>novo() - cria um contador começando em 0;</li>
+<li>incrementar(&amp;mut self) - adiciona 1 ao valor;</li>
+<li>obter_valor(&amp;self) - retorna o valor atual.</li>
+</ul>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">struct Contador {
+    valor: i32,
+}
+
+impl Contador {
+    fn novo() -&gt; Contador {
+        Contador { valor: 0 }
+    }
+
+    fn incrementar(&amp;mut self) {
+        self.valor += 1;
+    }
+
+    fn obter_valor(&amp;self) -&gt; i32 {
+        self.valor
+    }
+}
+
+fn main() {
+    let mut contador = Contador::novo();
+
+    contador.incrementar();
+    println!("{:?}", contador.obter_valor());
+
+    contador.incrementar();
+    println!("{:?}", contador.obter_valor());
+}</code></pre>
+</details>
+<p>05 - Crie uma struct Retangulo com os campos:</p>
+<ul>
+<li>largura (f32);</li>
+<li>altura (f32).</li>
+</ul>
+<p>Implemente um método chamado calcular_area(&amp;self) que retorna a área do retângulo. Crie uma instância, chame o método e imprima o resultado.</p>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct Retangulo {
+    altura: f32,
+    largura: f32,
+}
+
+impl Retangulo {
+    fn novo(altura: f32, largura: f32) -&gt; Self {
+        Retangulo { altura, largura }
+    }
+
+    fn calcular_area(&amp;self) -&gt; f32 {
+        self.altura * self.largura
+    }
+}
+
+fn main() {
+    let valor1 = Retangulo::novo(3.3, 5.7);
+    let resultado = valor1.calcular_area();
+    println!("{:#?}", resultado);
+
+    // Ou
+    // let valor2 = Retangulo::calcular_area(&amp;Retangulo::novo(3.3, 5.7));
+    // println!("{:#?}", valor2);
+}</code></pre>
+</details>
+<p>06 - Crie uma Struct Tupla chamada CorRGB:</p>
+<ul>
+<li>Represente as cores Vermelho, Verde e Azul (tipos u8);</li>
+<li>Crie uma função associada preto() que retorne a cor preta (R=0, G=0, B=0);</li>
+<li>Crie uma instância desta cor usando a função associada e imprima seus valores.</li>
+</ul>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct RGB(u8, u8, u8);
+
+impl RGB {
+    fn cor(r: u8, g: u8, b: u8) -&gt; Self {
+        RGB(r, g, b)
+    }
+
+    fn obter_vermelho(&amp;self) -&gt; u8 {
+        self.0
+    }
+
+    fn definir_vermelho(&amp;mut self, novo_vermelho: u8) {
+        self.0 = novo_vermelho;
+    }
+
+    fn obter_verde(&amp;self) -&gt; u8 {
+        self.1
+    }
+
+    fn definir_verde(&amp;mut self, novo_verde: u8) {
+        self.1 = novo_verde;
+    }
+
+    fn obter_azul(&amp;self) -&gt; u8 {
+        self.2
+    }
+
+    fn definir_azul(&amp;mut self, novo_azul: u8) {
+        self.2 = novo_azul;
+    }
+}
+
+fn main() {
+    let mut minha_cor = RGB::cor(0, 0, 0);
+    println!("{:?}", minha_cor);
+
+    let vermelho = minha_cor.obter_vermelho();
+    let verde = minha_cor.obter_verde();
+    let azul = minha_cor.obter_azul();
+    println!("RGB({:?}, {:?}, {:?})", vermelho, verde, azul);
+
+    minha_cor.definir_vermelho(255);
+    minha_cor.definir_verde(255);
+    minha_cor.definir_azul(255);
+
+    println!("{:?}", minha_cor);
+}</code></pre>
+</details>
+<p>07 - Crie uma struct Funcionario com os campos:</p>
+<ul>
+<li>nome (String);</li>
+<li>salario (f64).</li>
+</ul>
+<p>Implemente um método mutável aumentar_salario(&amp;mut self, porcentagem: f64) que aumenta o salário do funcionário pela porcentagem fornecida (ex: 0.10 para 10%).</p>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct Funcionario {
+    nome: String,
+    salario: f64,
+}
+
+impl Funcionario {
+    fn novo(nome: String, salario: f64) -&gt; Self {
+        Self { nome, salario }
+    }
+
+    fn aumentar_salario(&amp;mut self, porcentagem: f64) {
+        self.salario += self.salario * porcentagem;
+    }
+}
+
+fn main() {
+    let mut funcionario = Funcionario::novo(String::from("Rodolfo"), 1500.);
+    println!("{:?}", funcionario);
+
+    funcionario.aumentar_salario(0.1);
+    println!("Salário após aumento: {:.2}", funcionario.salario);
+}</code></pre>
+</details>
+<p>08 - Crie um enum MetodoDePagamento representando diferentes formas de pagamento:</p>
+<ul>
+<li>Dinheiro;</li>
+<li>CartaoDeCredito (com número de parcelas);</li>
+<li>CartaoDeDebito;</li>
+<li>Pix (com chave).</li>
+</ul>
+<p>Implemente uma função que receba este enum e retorne uma mensagem descrevendo o pagamento escolhido.</p>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">enum MetodoDePagamento {
+    Dinheiro,
+    CartaoDeCredito { numero_parcelas: u8 },
+    CartaoDeDebito,
+    Pix { chave_pix: String },
+}
+
+impl MetodoDePagamento {
+    fn detalhar_pagamento(&amp;self) {
+        match self {
+            MetodoDePagamento::Dinheiro =&gt; {
+                println!("Método: Dinheiro");
+            }
+
+            MetodoDePagamento::CartaoDeCredito {
+                numero_parcelas,
+            } =&gt; {
+                println!(
+                    "Método: Cartão de Crédito - Parcelas = {:?}",
+                    numero_parcelas
+                );
+            }
+
+            MetodoDePagamento::CartaoDeDebito =&gt; {
+                println!("Método: Cartão de Débito");
+            }
+
+            MetodoDePagamento::Pix { chave_pix } =&gt; {
+                println!("Método: Pix - Chave = {:?}", chave_pix);
+            }
+        }
+    }
+}
+
+fn main() {
+    let pagamento_dinheiro = MetodoDePagamento::Dinheiro;
+    let pagamento_cartao_credito = MetodoDePagamento::CartaoDeCredito {
+        numero_parcelas: 3,
+    };
+    let pagamento_cartao_debito = MetodoDePagamento::CartaoDeDebito;
+    let pagamento_pix = MetodoDePagamento::Pix {
+        chave_pix: String::from("123.123.123.07"),
+    };
+
+    pagamento_dinheiro.detalhar_pagamento();
+    pagamento_cartao_credito.detalhar_pagamento();
+    pagamento_cartao_debito.detalhar_pagamento();
+    pagamento_pix.detalhar_pagamento();
+}</code></pre>
+</details>
+<p>09 - Crie um enum Notificacao com os variantes:</p>
+<ul>
+<li>Email (destinatario e mensagem);</li>
+<li>SMS (numero e mensagem);</li>
+<li>Push (titulo e corpo).</li>
+</ul>
+<p>Implemente um método enviar() para cada tipo que simule o envio imprimindo a informação relevante.</p>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">enum Notificacao {
+    Email { destinatario: String, mensagem: String },
+    SMS { numero: String, mensagem: String },
+    Push { titulo: String, corpo: String },
+}
+
+impl Notificacao {
+    fn enviar(&amp;self) {
+        match self {
+            Notificacao::Email { destinatario, mensagem } =&gt; {
+                println!("Email para: {}", destinatario);
+                println!("Assunto: {}\n", mensagem);
+            }
+
+            Notificacao::SMS { numero, mensagem } =&gt; {
+                println!("SMS para: {}\n{}\n", numero, mensagem);
+            }
+            Notificacao::Push { titulo, corpo } =&gt; {
+                println!("Título: {}\n{}\n", titulo, corpo);
+            }
+        }
+    }
+}
+
+fn main() {
+    let email = Notificacao::Email {
+        destinatario: String::from("e_mail@email.com"),
+        mensagem: String::from("Bem-vindo ao Rust!"),
+    };
+
+    let sms = Notificacao::SMS {
+        numero: String::from("8077777777"),
+        mensagem: String::from("Seu código é: 6784"),
+    };
+
+    let noti_push = Notificacao::Push {
+        titulo: String::from("Novo Pagamento"),
+        corpo: String::from("Você recebeu: R$ 10,00"),
+    };
+
+    email.enviar();
+    sms.enviar();
+    noti_push.enviar();
+}</code></pre>
+</details>
+<p>10 - Crie um enum EstadoDaRequisicao representando:</p>
+<ul>
+<li>Pendente;</li>
+<li>EmProgresso (com porcentagem de progresso);</li>
+<li>Concluido (com dados de resposta como String);</li>
+<li>Falhou (com código de erro).</li>
+</ul>
+<p>Implemente os métodos obter_status() e esta_finalizado() para este enum.</p>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">enum EstadoDaRequisicao {
+    Pendente,
+    EmProgresso { porcentagem_progresso: u8 },
+    Concluido { dados: String },
+    Falhou { codigo: u32 },
+}
+
+impl EstadoDaRequisicao {
+    fn obter_status(&amp;self) -&gt; String {
+        match self {
+            EstadoDaRequisicao::Pendente =&gt; {
+                format!("Pendente!")
+            }
+
+            EstadoDaRequisicao::EmProgresso { porcentagem_progresso } =&gt; {
+                format!("Em Progresso: {}%", porcentagem_progresso)
+            }
+
+            EstadoDaRequisicao::Concluido { dados } =&gt; {
+                format!("{}", dados)
+            }
+
+            EstadoDaRequisicao::Falhou { codigo } =&gt; {
+                format!("Falhou: {}", codigo)
+            }
+        }
+    }
+
+    fn esta_finalizado(&amp;self) -&gt; bool {
+        match self {
+            EstadoDaRequisicao::Pendente | EstadoDaRequisicao::EmProgresso { .. } =&gt; false,
+            EstadoDaRequisicao::Concluido { .. } | EstadoDaRequisicao::Falhou { .. } =&gt; true,
+        }
+    }
+}
+
+fn main() {
+    let pendente = EstadoDaRequisicao::Pendente;
+    let em_progresso = EstadoDaRequisicao::EmProgresso {
+        porcentagem_progresso: 18,
+    };
+    let concluido = EstadoDaRequisicao::Concluido {
+        dados: String::from("Concluído!"),
+    };
+    let falhou = EstadoDaRequisicao::Falhou { codigo: 404 };
+
+    println!("Status: {}", pendente.obter_status());
+    println!("Finalizado: {}\n", pendente.esta_finalizado());
+
+    println!("Status: {}", em_progresso.obter_status());
+    println!("Finalizado: {}\n", em_progresso.esta_finalizado());
+
+    println!("Status: {}", concluido.obter_status());
+    println!("Finalizado: {}\n", concluido.esta_finalizado());
+
+    println!("Status: {}", falhou.obter_status());
+    println!("Finalizado: {}", falhou.esta_finalizado());
+}</code></pre>
+</details>
+<p>11 - Crie um enum StatusDoPedido representando os diferentes estados de um pedido de restaurante:</p>
+<ul>
+<li>Recebido (com número do pedido);</li>
+<li>EmPreparacao (com tempo estimado em minutos);</li>
+<li>ProntoParaRetirada (com número da senha);</li>
+<li>Entregue;</li>
+<li>Cancelado (com motivo como String).</li>
+</ul>
+<p>Implemente os métodos pode_cancelar() que retorna true apenas se o pedido ainda não tiver sido entregue, e tempo_restante() que retorna Option(u32) com o tempo estimado (apenas para pedidos em preparação).</p>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">enum StatusDoPedido {
+    Recebido { pedido: u32 },
+    EmPreparacao { minutos: u32 },
+    ProntoParaRetirada { senha: u32 },
+    Entregue,
+    Cancelado { motivo: String },
+}
+
+impl StatusDoPedido {
+    fn pode_cancelar(&amp;self) -&gt; bool {
+        match self {
+            StatusDoPedido::Entregue =&gt; false,
+            _ =&gt; true,
+        }
+    }
+
+    fn tempo_restante(&amp;self) -&gt; Option&lt;u32&gt; {
+        match self {
+            StatusDoPedido::EmPreparacao { minutos } =&gt; Some(*minutos),
+            _ =&gt; None,
+        }
+    }
+
+    fn descricao_status(&amp;self) -&gt; String {
+        match self {
+            StatusDoPedido::Recebido { pedido } =&gt; {
+                format!("Pedido recebido - N°: {}", pedido)
+            }
+
+            StatusDoPedido::EmPreparacao { minutos } =&gt; {
+                format!("Em preparação - Minutos: {}", minutos)
+            }
+
+            StatusDoPedido::ProntoParaRetirada { senha } =&gt; {
+                format!("Pronto para retirada - Senha: {}", senha)
+            }
+
+            StatusDoPedido::Entregue =&gt; {
+                format!("Entregue!")
+            }
+
+            StatusDoPedido::Cancelado { motivo } =&gt; {
+                format!("Cancelado - Motivo: {}", motivo)
+            }
+        }
+    }
+}
+
+fn main() {
+    let pedido_recebido = StatusDoPedido::Recebido { pedido: 7895 };
+    let pedido_prep = StatusDoPedido::EmPreparacao { minutos: 30 };
+    let pedido_entregue = StatusDoPedido::Entregue;
+    let pedido_retirada = StatusDoPedido::ProntoParaRetirada { senha: 462 };
+    let pedido_cancelado = StatusDoPedido::Cancelado {
+        motivo: String::from("A entrega demorou muito!"),
+    };
+    let pedido_cancela = StatusDoPedido::Entregue;
+    let pedido_restante = StatusDoPedido::EmPreparacao { minutos: 110 };
+
+    println!("{}", pedido_recebido.descricao_status());
+    println!("{}", pedido_prep.descricao_status());
+    println!("{}", pedido_entregue.descricao_status());
+    println!("{}", pedido_retirada.descricao_status());
+    println!("{}", pedido_cancelado.descricao_status());
+
+    println!("{}", pedido_cancela.pode_cancelar());
+    println!("{:?}", pedido_restante.tempo_restante());
+    println!("{:?}", pedido_cancela.tempo_restante());
+}</code></pre>
+</details>
+<p>12 - Crie um trait chamado Forma que defina uma assinatura de método area(&amp;self) -&gt; f64. Em seguida, crie duas structs:</p>
+<ul>
+<li>Retangulo com os campos largura: f64 e altura: f64;</li>
+<li>Circulo com o campo raio: f64.</li>
+</ul>
+<p>Implemente o trait Forma para ambos:</p>
+<ul>
+<li>Para o retângulo, retorne largura * altura;</li>
+<li>Para o círculo, retorne PI * raio * raio.</li>
+</ul>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">// use std::f64::consts::PI;
+const PI: f64 = 3.14;
+
+trait Forma {
+    fn area(&amp;self) -&gt; f64;
+}
+
+struct Retangulo {
+    largura: f64,
+    altura: f64,
+}
+
+impl Forma for Retangulo {
+      fn area(&amp;self) -&gt; f64 {
+          self.largura * self.altura
+      }
+}
+
+struct Circulo {
+    raio: f64,
+}
+
+impl Forma for Circulo {
+    fn area(&amp;self) -&gt; f64 {
+        self.raio * self.raio * PI
+    }
+}
+
+fn main() {
+    let retangulo = Retangulo {
+        largura: 5.5,
+        altura: 3.2,
+    };
+
+    let circulo = Circulo { raio: 4.4 };
+
+    println!("Retângulo: {:.2}", retangulo.area());
+    println!("Círculo: {:.2}", circulo.area());
+}</code></pre>
+</details>
+<p>13 - Crie um trait chamado Estudante com dois métodos obrigatórios (sem implementação padrão):</p>
+<p>nome(&amp;self) -&gt; String e saudacao(&amp;self) -&gt; String.</p>
+<ul>
+<li>Crie uma struct EstudanteUniversitario que implemente o trait. O método saudacao deve retornar o valor fixo “Olá, eu sou um estudante.”</li>
+<li>Crie uma struct Estrangeiro que implemente o trait. O método saudacao deve retornar o valor “Hello, I am a student from abroad.”.</li>
+</ul>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">trait Estudante {
+    fn nome(&amp;self) -&gt; String;
+    fn saudacao(&amp;self) -&gt; String;
+}
+
+struct EstudanteUniversitario {
+    nome: String,
+}
+
+impl Estudante for EstudanteUniversitario {
+    fn nome(&amp;self) -&gt; String {
+        format!("Meu nome é: {}", self.nome)
+    }
+
+    fn saudacao(&amp;self) -&gt; String {
+        format!("Olá, eu sou um estudante.")
+    }
+}
+
+struct Estrangeiro {
+    nome: String,
+}
+
+impl Estudante for Estrangeiro {
+    fn nome(&amp;self) -&gt; String {
+        format!("My name is {}", self.nome)
+    }
+
+    fn saudacao(&amp;self) -&gt; String {
+        format!("Hello, I am a student from abroad.")
+    }
+}
+
+fn main() {
+    let universitario = EstudanteUniversitario {
+        nome: String::from("Roberto!"),
+    };
+
+    let estrangeiro = Estrangeiro {
+        nome: String::from("Alice"),
+    };
+
+    println!("Nome: {}", universitario.nome());
+    println!("{}\n", universitario.saudacao());
+
+    println!("Nome: {}", estrangeiro.nome());
+    println!("{}", estrangeiro.saudacao());
+}</code></pre>
+</details>
+<p>14 - Defina um trait simples chamado Sumarizavel com um método resumo(&amp;self) -&gt; String.</p>
+<ul>
+<li>Implemente-o para uma struct Artigo. Em seguida, escreva uma função genérica chamada notificar que recebe um parâmetro item;</li>
+<li>Use Trait Bounds (Limites de Trait) para garantir que o item passado para a função implemente o trait Sumarizavel. A função deve imprimir “Nova notificação: [valor de retorno de resumo]”.</li>
+</ul>
+<p><a href="#questões---construtos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">trait Sumarizavel {
+    fn resumo(&amp;self) -&gt; String;
+}
+
+struct Artigo {
+    manchete: String,
+    autor: String,
+    conteudo: String,
+}
+
+impl Sumarizavel for Artigo {
+    fn resumo(&amp;self) -&gt; String {
+        format!("{} \n{}(por {})", self.manchete, self.conteudo, self.autor)
+    }
+}
+
+fn notificar&lt;T: Sumarizavel&gt;(item: &amp;T) {
+    println!("Nova notificação: {}", item.resumo());
+}
+
+fn main() {
+    let artigo = Artigo {
+        manchete: String::from("Trait Bound! (Limite de Trait!)"),
+        autor: String::from("O Desenvolvedor"),
+        conteudo: String::from("Um breve texto."),
+    };
+
+    notificar(&amp;artigo);
+}</code></pre>
+</details>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="funções"><a class="header" href="#funções">Funções</a></h1>
+<p>Este capítulo aborda funções e organização de código, as ferramentas essenciais para estruturar programas reutilizáveis e de fácil manutenção, exploraremos: definir funções e passar dados através de parâmetros, expressões e módulos.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="funções-e-parâmetros"><a class="header" href="#funções-e-parâmetros">Funções e Parâmetros</a></h1>
+<p>Para declarar uma função em Rust, basta usar:</p>
+<p><code>fn nome( ) { }</code></p>
+<pre class="playground"><code class="language-rust">fn basica() {
+    println!("Olá, mundo!");
+}
+
+fn main() {
+    basica();
+}</code></pre>
+<p>Dentro dos parênteses, podemos adicionar os parâmetros de entrada, que são variáveis com seus respectivos tipos de dados que a função receberá e usará em seu corpo.</p>
+<p><code>(variavel:tipo)</code></p>
+<pre class="playground"><code class="language-rust">fn parametro(x: i8) {
+    println!("x = {}", x);
+}
+
+fn main() {
+    parametro(1);
+}</code></pre>
+<p>Podemos passar múltiplos parâmetros separados por vírgulas:</p>
+<p><code>(variavel: tipo, variavel: tipo)</code></p>
+<pre class="playground"><code class="language-rust">fn parametro_00(x: i8, y: i8) {
+    println!("{} + {} = {}", x, y, x + y);
+}
+
+fn main() {
+    parametro_00(1, 2);
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="função---entrada"><a class="header" href="#função---entrada">Função - Entrada</a></h1>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn funcao_entrada(aviso: &amp;str) -&gt; f32 {
+
+    loop {
+        println!("{}", aviso);
+        let mut entrada = String::new();
+
+        match io::stdin().read_line(&amp;mut entrada) {
+            Err(_) =&gt; {
+                println!("Erro na entrada de dados!");
+                continue;
+            }
+
+            Ok(_) =&gt; match entrada.trim().parse::&lt;f32&gt;() {
+                Ok(numero) =&gt; return numero,
+                Err(_) =&gt; {
+                    println!("'{}' não é um número válido!", entrada.trim());
+                    continue;
+                }
+            },
+        }
+    }
+}
+
+fn main() {
+    let numero = funcao_entrada("Insira um número:");
+    println!("Número escolhido: {}", numero);
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="expressão"><a class="header" href="#expressão">Expressão</a></h1>
+<p>Recebe parâmetros e retorna um valor</p>
+<p><code>(variavel:tipo, variavel:tipo) -&gt; tipo</code></p>
+<pre class="playground"><code class="language-rust">fn expressao_01(x: i8, y: i8) -&gt; i8 {    
+    x + y
+}
+
+fn main() {    
+    println!("{}", expressao_01(7, 7));
+}</code></pre>
+<p><code>retorno por variável</code></p>
+<pre class="playground"><code class="language-rust">fn soma (x: i16, y: i16) -&gt; i16 {
+   let resultado = x + y;
+   resultado
+}
+
+fn main () {
+  println!("{}", soma(7, 7));
+}</code></pre>
+<p><code>return</code></p>
+<pre class="playground"><code class="language-rust">fn soma (x: i16, y: i16) -&gt; i16 {
+	 let resultado = x + y;
+	 return resultado;
+}
+
+fn main () {
+	println!("{}", soma(7, 7));
+}</code></pre>
+<p><code>Não vai usar</code></p>
+<pre class="playground"><code class="language-rust">// indica que a função não será usada
+#[allow(dead_code)]
+
+fn ola () {
+	println!("Olá, mundo!");
+}
+
+fn main () {
+	println!("...");
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="módulos---internos"><a class="header" href="#módulos---internos">Módulos - Internos</a></h1>
+<p>Módulos definidos diretamente no mesmo arquivo, úteis para organização sem a criação de arquivos separados.</p>
+<p><code>mod</code></p>
+<pre class="playground"><code class="language-rust">mod calculo {
+
+    pub fn soma(a: i8, b: i8) -&gt; i8 {
+        a + b
+    }
+
+    pub fn sub(c: i8, d: i8) -&gt; i8 {
+        c - d
+    }
+}
+
+mod texto {
+
+    pub fn imprimir() {
+        println!("Olá, mundo!");
+    }
+}
+
+fn main() {
+    let soma = calculo::soma(1, 2);
+    println!("Resultado: {}", soma);
+
+    let subtracao = calculo::sub(5, 2);
+    println!("Resultado: {}", subtracao);
+
+    texto::imprimir();
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="módulos---externos"><a class="header" href="#módulos---externos">Módulos - Externos</a></h1>
+<p>Permitem a importação de funcionalidades de arquivos/módulos externos (fora do main.rs) para o projeto.</p>
+<pre class="playground"><code class="language-rust">// Estrutura de Arquivos
+/*
+projeto/
+├── Cargo.toml
+└── src/
+    ├── main.rs
+    ├── soma.rs
+    ├── sub.rs
+    ├── mult.rs
+    └── div.rs
+*/
+
+// soma.rs
+pub fn calcular_soma(a: i8, b: i8) -&gt; i8 { a + b }
+
+// sub.rs
+pub fn calcular_sub(c: i8, d: i8) -&gt; i8 { c - d }
+
+// mult.rs
+pub fn calcular_mult(e: i8, f: i8) -&gt; i8 { e * f }
+
+// div.rs
+pub fn calcular_div(g: i8, h: i8) -&gt; i8 { g / h }
+
+// main.rs
+mod soma;
+mod sub;
+mod mult;
+mod div;
+
+use {soma::calcular_soma, sub::calcular_sub, mult::calcular_mult, div::calcular_div};
+
+fn main() {
+   println!("Soma: {}", calcular_soma(1, 1));
+   println!("Subtração: {}", calcular_sub(2, 2));
+   println!("Multiplicação: {}", calcular_mult(3, 3));
+   println!("Divisão: {}", calcular_div(4, 4));
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="módulos---modrs"><a class="header" href="#módulos---modrs">Módulos - mod.rs</a></h1>
+<p>Arquivo especial usado para definir um módulo em um diretório, tornando-o público e servindo como ponto de entrada para estruturas hierárquicas.</p>
+<pre class="playground"><code class="language-rust">// Estrutura de Arquivos
+/*
+projeto/
+├── Cargo.toml
+└── src/
+    ├── main.rs
+    └── calc/
+        ├── mod.rs
+        ├── soma.rs
+        └── sub.rs
+*/
+
+// calc/mod.rs
+pub mod sub;
+pub mod soma;
+
+pub use sub::calcular_sub;
+pub use soma::calcular_soma;
+
+// calc/soma.rs
+pub fn calcular_soma(a: i8, b: i8) -&gt; i8 {
+    a + b
+}
+
+// calc/sub.rs
+pub fn calcular_sub(c: i8, d: i8) -&gt; i8 {
+    c - d
+}
+
+// main.rs
+mod calc;
+
+use calc::{calcular_sub, calcular_soma};
+
+fn main() {
+    println!("Soma: {}", calcular_soma(7, 7));
+    println!("Subtração: {}", calcular_sub(7, 7));
+}</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="questões---funções-e-módulos"><a class="header" href="#questões---funções-e-módulos">Questões - Funções e Módulos</a></h1>
+<hr>
+<p>01 - Crie uma função simples apenas para imprimir “Olá, mundo!” na tela.</p>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">fn texto() {
+    println!("Olá, mundo!");
+}
+
+fn main() {
+    texto();
+}</code></pre>
+</details>
+<p>02 - Crie uma função para imprimir um valor fornecido pelo usuário.</p>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn entrada_texto(mensagem: &amp;str) -&gt; String {
+    loop {
+        println!("{}", mensagem);
+
+        let mut entrada = String::new();
+        match io::stdin().read_line(&amp;mut entrada) {
+            Ok(_) =&gt; {
+                let texto_final = entrada.trim();
+                if !texto_final.is_empty() {
+                    return texto_final.to_string();
+                }
+                println!("Por favor, digite algo!");
+            }
+
+            Err(erro) =&gt; {
+                println!("Erro: {}", erro);
+                println!("Tente novamente!");
+            }
+        }
+    }
+}
+
+fn main() {
+    let mensagem_usuario = entrada_texto("Digite um texto:");
+    println!("\nTexto digitado: {}", mensagem_usuario);
+}</code></pre>
+</details>
+<p>03 - Crie um programa que:</p>
+<ul>
+<li>Solicite e receba dois valores numéricos digitados pelo usuário;</li>
+<li>Defina um módulo que implemente as quatro operações aritméticas básicas (adição, subtração, multiplicação e divisão);</li>
+<li>Utilize o módulo com os valores fornecidos e exiba o resultado de cada operação na tela.</li>
+</ul>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn funcao_entrada(mensagem: &amp;str) -&gt; f32 {
+    loop {
+        println!("{}", mensagem);
+        let mut entrada = String::new();
+        match io::stdin().read_line(&amp;mut entrada) {
+            Err(_) =&gt; {
+                println!("Erro na entrada de dados!");
+                continue;
+            }
+            Ok(_) =&gt; match entrada.trim().parse::&lt;f32&gt;() {
+                Ok(numero) =&gt; return numero,
+                Err(_) =&gt; {
+                    println!("'{}' não é um número válido!", entrada.trim());
+                    continue;
+                }
+            },
+        }
+    }
+}
+
+mod calculadora {
+    pub fn soma(x: f32, y: f32) -&gt; f32 {
+        x + y
+    }
+    pub fn subtracao(x: f32, y: f32) -&gt; f32 {
+        x - y
+    }
+    pub fn multiplicacao(x: f32, y: f32) -&gt; f32 {
+        x * y
+    }
+    pub fn divisao(x: f32, y: f32) -&gt; Result&lt;f32, String&gt; {
+        if y == 0.0 {
+            Err(String::from("Erro: Divisão por zero não é permitida!"))
+        } else {
+            Ok(x / y)
+        }
+    }
+}
+
+fn main() {
+    let num_a = funcao_entrada("Entre com o primeiro valor (A):");
+    let num_b = funcao_entrada("Entre com o segundo valor (B):");
+
+    let som = calculadora::soma(num_a, num_b);
+    let sub = calculadora::subtracao(num_a, num_b);
+    let mul = calculadora::multiplicacao(num_a, num_b);
+    let div = calculadora::divisao(num_a, num_b);
+
+    println!("{} + {} = {}", num_a, num_b, som);
+    println!("{} - {} = {}", num_a, num_b, sub);
+    println!("{} * {} = {}", num_a, num_b, mul);
+
+    match div {
+        Ok(resultado) =&gt; println!("{} / {} = {}", num_a, num_b, resultado),
+        Err(erro) =&gt; println!("Divisão: {}", erro),
+    }
+}</code></pre>
+</details>
+<p>04 - Crie uma função que não será chamada em nenhum momento. Use o atributo adequado para suprimir o aviso do compilador.</p>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">#[allow(dead_code)]
+fn code() {
+    println!("Código apenas para exemplo!")
+}
+
+fn main() {
+    println!("Um código que não vai ser usado!");
+}</code></pre>
+</details>
+<p>05 - Desenvolva um código que realize as seguintes ações:</p>
+<ul>
+<li>Crie um array (ou lista) vazio(a) com capacidade para 6 elementos;</li>
+<li>Solicite ao usuário que insira os 6 valores para preencher o array;</li>
+<li>Calcule e imprima a soma de todos os elementos contidos no array.</li>
+</ul>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn entrada_dados(mensagem: &amp;str) -&gt; i16 {
+    loop {
+        println!("{}", mensagem);
+        let mut entrada = String::new();
+        match io::stdin().read_line(&amp;mut entrada) {
+            Ok(_) =&gt; match entrada.trim().parse::&lt;i16&gt;() {
+                Ok(numero) =&gt; return numero,
+                Err(_) =&gt; {
+                    println!("'{}' não é um número válido!", entrada.trim());
+                    continue;
+                }
+            },
+            Err(_) =&gt; {
+                println!("Erro na entrada de dados!");
+                continue;
+            }
+        }
+    }
+}
+
+fn array_vazio() -&gt; [i16; 6] {
+    let mut array_vazio: [i16; 6] = [0; 6];
+    let mut index_array: usize = 0;
+
+    loop {
+        println!();
+        array_vazio[index_array] = entrada_dados("Entre com o valor:");
+
+        println!(
+            "Array - Index: {} | Valor: {}",
+            index_array, array_vazio[index_array]
+        );
+
+        index_array += 1;
+
+        if index_array &gt; 5 {
+            println!("Array foi completamente preenchido!");
+            break;
+        }
+    }
+
+    array_vazio
+}
+
+fn main() {
+    let array = array_vazio();
+    let mut array_soma = 0;
+
+    for i in 0..array.len() {
+        array_soma += array[i];
+    }
+
+    println!("");
+    println!("{}", array_soma);
+}</code></pre>
+</details>
+<p>// or</p>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn entrada_dados(mensagem: &amp;str) -&gt; i16 {
+    loop {
+        println!("{}", mensagem);
+        let mut entrada = String::new();
+        match io::stdin().read_line(&amp;mut entrada) {
+            Ok(_) =&gt; match entrada.trim().parse::&lt;i16&gt;() {
+                Ok(numero) =&gt; return numero,
+                Err(_) =&gt; {
+                    println!("'{}' não é um número válido!", entrada.trim());
+                    continue;
+                }
+            },
+            Err(_) =&gt; {
+                println!("Erro na entrada de dados!");
+                continue;
+            }
+        }
+    }
+}
+
+fn array_vazio() -&gt; [i16; 6] {
+    let mut array_vazio: [i16; 6] = [0; 6];
+    let mut index_array: usize = 0;
+
+    loop {
+        println!();
+        array_vazio[index_array] = entrada_dados("Entre com o valor:");
+
+        println!(
+            "Array - Index: {} | Valor: {}",
+            index_array, array_vazio[index_array]
+        );
+
+        index_array += 1;
+
+        if index_array &gt; 5 {
+            println!("Array foi completamente preenchido!");
+            break;
+        }
+    }
+
+    array_vazio
+}
+
+fn main() {
+    let array = array_vazio();
+    let array_soma: i16 = array.iter().sum();
+    println!("");
+    println!("A soma dos valores do array = {}", array_soma);
+}</code></pre>
+</details>
+<p>06 - Crie um programa que realize as seguintes tarefas:</p>
+<p>A - Crie duas listas/arrays vazias:</p>
+<ul>
+<li>Lista A e B;</li>
+<li>Ambas as listas devem ter capacidade para exatamente 3 elementos cada;</li>
+<li>Inicialize duas variáveis de pontuação, Ponto_a e Ponto_b, com o valor inicial de 0.</li>
+</ul>
+<p>B - O programa deve:</p>
+<ul>
+<li>Solicitar ao usuário 6 valores no total (3 para a Lista A e 3 para a Lista B);</li>
+<li>Tem que ser positivos;</li>
+<li>Menor que 100.</li>
+</ul>
+<p>C - O programa deve realizar 3 comparações sequenciais, baseadas no índice de cada elemento (i = 0, 1, 2):</p>
+<ul>
+<li>Comparação 1: Lista A [0] vs. Lista B [0];</li>
+<li>Comparação 2: Lista A [1] vs. Lista B [1];</li>
+<li>Comparação 3: Lista A [2] vs. Lista B [2].</li>
+</ul>
+<p>D - Atribuição de Pontos:</p>
+<ul>
+<li>Lista A [i] &gt; Lista B [i] | A Lista A ganha 1 ponto;</li>
+<li>Lista A [i] &lt; Lista B [i] | A Lista B ganha 1 ponto;</li>
+<li>Lista A [i] = Lista B [i] | Nenhum dos dois pontua.</li>
+</ul>
+<p>E - Pontuação Final:</p>
+<ul>
+<li>Total de pontos da Lista A;</li>
+<li>Total de pontos da Lista B;</li>
+<li>O vencendor foi: “ “.</li>
+</ul>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+<pre class="playground"><code class="language-rust">use std::io;
+
+fn entrada(mensagem: &amp;str) -&gt; u8 {
+    loop {
+        println!("{}", mensagem);
+
+        let mut entrada: String = String::new();
+        match io::stdin().read_line(&amp;mut entrada) {
+            Ok(_) =&gt; match entrada.trim().parse::&lt;u8&gt;() {
+                Ok(numero) =&gt; {
+                    if numero == 0 || numero &gt;= 100 {
+                        println!("O valor deve ser positivo e menor que 100!");
+                        continue;
+                    }
+                    return numero;
+                }
+                Err(_) =&gt; {
+                    println!("'{}' não é número válido!", entrada.trim());
+                    continue;
+                }
+            },
+            Err(_) =&gt; {
+                println!("Erro na entrada de dados!");
+                continue;
+            }
+        }
+    }
+}
+
+fn array_a() -&gt; [u8; 3] {
+    let mut array_vazio_a: [u8; 3] = [0; 3];
+    let mut index_array_a: usize = 0;
+
+    loop {
+        println!();
+        array_vazio_a[index_array_a] = entrada("Entre com o valor A:");
+
+        println!(
+            "Array A - Index: {} | Valor: {}",
+            index_array_a, array_vazio_a[index_array_a]
+        );
+
+        index_array_a += 1;
+
+        if index_array_a &gt; 2 {
+            println!("Array A, foi completamente preenchido!");
+            break;
+        }
+    }
+    array_vazio_a
+}
+
+fn array_b() -&gt; [u8; 3] {
+    let mut array_vazio_b: [u8; 3] = [0; 3];
+    let mut index_array_b: usize = 0;
+
+    loop {
+        println!();
+        array_vazio_b[index_array_b] = entrada("Entre com o valor B:");
+
+        println!(
+            "Array B - Index: {} | Valor: {}",
+            index_array_b, array_vazio_b[index_array_b]
+        );
+
+        index_array_b += 1;
+
+        if index_array_b &gt; 2 {
+            println!("Array B, foi completamente preenchido!");
+            break;
+        }
+    }
+
+    array_vazio_b
+}
+
+fn comparacao() {
+    let array_a = array_a();
+    let array_b = array_b();
+
+    let mut pontuacao_a: u8 = 0;
+    let mut pontuacao_b: u8 = 0;
+
+    for i in 0..3 {
+        if array_a[i] &gt; array_b[i] {
+            pontuacao_a += 1;
+            println!(
+                "Rodada {} - A ({}) &gt; B ({}) - Ponto para A",
+                i + 1,
+                array_a[i],
+                array_b[i]
+            );
+        } else if array_a[i] &lt; array_b[i] {
+            pontuacao_b += 1;
+            println!(
+                "Rodada {} - A ({}) &lt; B ({}) - Ponto para B",
+                i + 1,
+                array_a[i],
+                array_b[i]
+            );
+        } else {
+            println!(
+                "Rodada {} - A ({}) == B ({}) - Empate, sem pontos",
+                i + 1,
+                array_a[i],
+                array_b[i]
+            );
+        }
+    }
+
+    println!("");
+    println!("Total de pontos da Lista A: {}", pontuacao_a);
+    println!("Total de pontos da Lista B: {}", pontuacao_b);
+
+    if pontuacao_a &gt; pontuacao_b {
+        println!("O vencedor foi! A: {}", pontuacao_a);
+    } else if pontuacao_a == pontuacao_b {
+        println!(
+            "Deu empate! A pontuação de - A: {} = B: {}",
+            pontuacao_a, pontuacao_b
+        );
+    } else {
+        println!("O vencedor foi! B: {}", pontuacao_b);
+    }
+}
+
+fn main() {
+    comparacao();
+}</code></pre>
+</details>
+<p>07 - Crie uma matriz de 3x3. Solicite ao usuário que insira 9 valores inteiros, um de cada vez, para preencher todas as posições da matriz.</p>
+<p>Após o preenchimento, o programa deve calcular e imprimir as seguintes somas:</p>
+<p>A - Somas das Linhas:</p>
+<ul>
+<li>Soma da Linha 1;</li>
+<li>Soma da Linha 2;</li>
+<li>Soma da Linha 3.</li>
+</ul>
+<p>B - Somas das Colunas:</p>
+<ul>
+<li>Soma da Coluna 1;</li>
+<li>Soma da Coluna 2;</li>
+<li>Soma da Coluna 3.</li>
+</ul>
+<p>C - Somas das Diagonais:</p>
+<ul>
+<li>Diagonal Principal;</li>
+<li>Diagonal Secundária.</li>
+</ul>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+</details>
+<p>08 - Criar um programa que:</p>
+<p>Deve preencher um array com 6 números inteiros:</p>
+<ul>
+<li>Array: {3, 4, -4, -9, 0, 0}</li>
+</ul>
+<p>O programa deve percorrer o array e realizar a contagem para as seguintes categorias:</p>
+<ul>
+<li>Positivos (&gt; 0): 3, 4. (Contagem = 2);</li>
+<li>Negativos (&lt; 0): -4, -9. (Contagem = 2);</li>
+<li>Zeros (= 0): 0. (Contagem = 2).</li>
+</ul>
+<p>Divida a quantidade de cada categoria pelo tamanho do array:</p>
+<ul>
+<li>Proporção de Positivos: 2/6 = 0.333…</li>
+<li>Proporção de Negativos: 2/6 = 0.333…</li>
+<li>Proporção de Zeros: 2/6 = 0.333…</li>
+</ul>
+<p>Saída Formatada (6 casas decimais):</p>
+<ul>
+<li>Positivos: 0.333333</li>
+<li>Negativos: 0.333333</li>
+<li>Zeros: 0.333333</li>
+</ul>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+</details>
+<p>09 - Crie um programa que:</p>
+<p>Receberá cinco números inteiros positivos em uma única linha: 1 2 3 4 5</p>
+<ul>
+<li>Soma Mínima - Excluir o maior (5) | 1 + 2 + 3 + 4 = 10</li>
+<li>Soma Máxima - Excluir o menor (1) | 2 + 3 + 4 + 5 = 14</li>
+</ul>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
+</details>
+<p>10 - Crie um programa que:</p>
+<p>Receberá uma lista (ou array) de números inteiros, onde cada número representa a altura de uma pilha: 3, 2, 1, 3</p>
+<ul>
+<li>Identificar a altura máxima: 3</li>
+<li>Contar ocorrências: 2</li>
+</ul>
+<p>O programa deve retornar a contagem das pilhas mais altas: 2</p>
+<p><a href="#questões---funções-e-módulos">Playground!</a></p>
+<details>
+<summary>Resposta</summary>
 </details>
 
                     </main>
